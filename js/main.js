@@ -55,6 +55,7 @@
       updateWhatsAppLinks(lang);
       renderServices(lang);
       renderGallery(lang);
+      updateVideoLanguage(lang);
       initReveal(true);
     }
 
@@ -167,6 +168,162 @@ if(menuBtn && mobilePanel){
         revealObserver.observe(item);
       });
     }
+
+
+
+    // Hero video: muted by default, sound is opt-in, and playback pauses off-screen.
+    const heroVideo = document.getElementById("heroVideo");
+    const heroVideoControls = document.getElementById("heroVideoControls");
+    const videoPlayToggle = document.getElementById("videoPlayToggle");
+    const videoMuteToggle = document.getElementById("videoMuteToggle");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let heroVideoVisible = true;
+    let heroVideoManualPause = false;
+    let heroVideoObserver;
+
+    function videoText(key, lang=currentLang){
+      return text?.[lang]?.[key] || text?.en?.[key] || "";
+    }
+
+    function setVideoIcon(button, visibleSelector){
+      if(!button) return;
+      button.querySelectorAll(".video-icon").forEach(icon=>{
+        icon.hidden = !icon.matches(visibleSelector);
+      });
+    }
+
+    function updateVideoControls(){
+      if(!heroVideo) return;
+
+      const isPaused = heroVideo.paused;
+      if(videoPlayToggle){
+        const playKey = isPaused ? "video.play" : "video.pause";
+        const playLabel = videoText(playKey);
+        videoPlayToggle.setAttribute("aria-label", playLabel);
+        videoPlayToggle.setAttribute("title", playLabel);
+        setVideoIcon(videoPlayToggle, isPaused ? ".icon-play" : ".icon-pause");
+      }
+
+      if(videoMuteToggle){
+        const soundKey = heroVideo.muted ? "video.unmute" : "video.mute";
+        const soundLabel = videoText(soundKey);
+        videoMuteToggle.setAttribute("aria-label", soundLabel);
+        videoMuteToggle.setAttribute("title", soundLabel);
+        videoMuteToggle.setAttribute("aria-pressed", heroVideo.muted ? "false" : "true");
+        setVideoIcon(videoMuteToggle, heroVideo.muted ? ".icon-muted" : ".icon-sound");
+      }
+    }
+
+    function updateVideoLanguage(lang){
+      if(!heroVideo) return;
+      heroVideo.setAttribute("aria-label", videoText("video.label", lang));
+      if(heroVideoControls) heroVideoControls.setAttribute("aria-label", videoText("video.controls", lang));
+      updateVideoControls();
+    }
+
+    function playHeroVideo(){
+      if(!heroVideo) return;
+      const playPromise = heroVideo.play();
+      if(playPromise && typeof playPromise.catch === "function"){
+        playPromise.catch(()=>updateVideoControls());
+      }
+    }
+
+    function pauseHeroVideo({mute=false}={}){
+      if(!heroVideo) return;
+      heroVideo.pause();
+      if(mute) heroVideo.muted = true;
+      updateVideoControls();
+    }
+
+    function initHeroVideo(){
+      if(!heroVideo || !videoPlayToggle || !videoMuteToggle) return;
+
+      // Always enter silently. The visitor must explicitly opt in to sound.
+      heroVideo.muted = true;
+      heroVideoManualPause = reducedMotionQuery.matches;
+      updateVideoLanguage(currentLang);
+
+      videoPlayToggle.addEventListener("click", ()=>{
+        if(heroVideo.paused){
+          heroVideoManualPause = false;
+          playHeroVideo();
+        }else{
+          heroVideoManualPause = true;
+          pauseHeroVideo();
+        }
+      });
+
+      videoMuteToggle.addEventListener("click", ()=>{
+        heroVideo.muted = !heroVideo.muted;
+        updateVideoControls();
+      });
+
+      heroVideo.addEventListener("play", updateVideoControls);
+      heroVideo.addEventListener("pause", updateVideoControls);
+      heroVideo.addEventListener("volumechange", updateVideoControls);
+
+      // Loop visually, but mute again after an audible loop so narration never repeats endlessly.
+      heroVideo.addEventListener("ended", ()=>{
+        heroVideo.currentTime = 0;
+        heroVideo.muted = true;
+
+        if(reducedMotionQuery.matches){
+          heroVideoManualPause = true;
+          updateVideoControls();
+          return;
+        }
+
+        if(!heroVideoManualPause && heroVideoVisible && !document.hidden){
+          playHeroVideo();
+        }else{
+          updateVideoControls();
+        }
+      });
+
+      if("IntersectionObserver" in window){
+        heroVideoObserver = new IntersectionObserver((entries)=>{
+          const entry = entries[0];
+          heroVideoVisible = Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= .18);
+
+          if(!heroVideoVisible){
+            pauseHeroVideo({mute:true});
+            return;
+          }
+
+          if(!heroVideoManualPause && !reducedMotionQuery.matches && !document.hidden){
+            playHeroVideo();
+          }
+        }, {threshold:[0,.18,.5]});
+        heroVideoObserver.observe(heroVideo);
+      }else if(!reducedMotionQuery.matches){
+        playHeroVideo();
+      }
+
+      document.addEventListener("visibilitychange", ()=>{
+        if(document.hidden){
+          pauseHeroVideo({mute:true});
+        }else if(heroVideoVisible && !heroVideoManualPause && !reducedMotionQuery.matches){
+          playHeroVideo();
+        }
+      });
+
+      const onReducedMotionChange = (event)=>{
+        if(event.matches){
+          heroVideoManualPause = true;
+          pauseHeroVideo({mute:true});
+        }
+      };
+
+      if(typeof reducedMotionQuery.addEventListener === "function"){
+        reducedMotionQuery.addEventListener("change", onReducedMotionChange);
+      }else if(typeof reducedMotionQuery.addListener === "function"){
+        reducedMotionQuery.addListener(onReducedMotionChange);
+      }
+    }
+
+    initHeroVideo();
 
     applyLanguage("ar");
   

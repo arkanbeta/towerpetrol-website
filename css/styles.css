@@ -135,19 +135,41 @@
     }
     .menu-lines:before{top:0}.menu-lines span{top:6px}.menu-lines:after{bottom:0}
 
-    .mobile-panel{
-      display:none;
-      border-top:1px solid var(--line);
-      padding:14px 0 20px;
-    }
-    .mobile-panel.open{display:block}
-    .mobile-panel a{
-      display:block;
-      padding:14px 0;
-      color:var(--ink);
-      font-weight:700;
-      border-bottom:1px solid rgba(222,216,207,.7);
-    }
+ .mobile-panel{
+  display:block;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transform:translateY(-8px);
+  pointer-events:none;
+  border-top:1px solid transparent;
+  transition:
+    max-height .34s var(--ease),
+    opacity .24s var(--ease),
+    transform .34s var(--ease),
+    border-color .24s var(--ease);
+}
+
+.mobile-panel.open{
+  max-height:520px;
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+  border-top:1px solid var(--line);
+}
+
+.mobile-panel .container{
+  padding-top:14px;
+  padding-bottom:20px;
+}
+
+.mobile-panel a{
+  display:block;
+  padding:14px 0;
+  color:var(--ink);
+  font-weight:700;
+  border-bottom:1px solid rgba(222,216,207,.7);
+}
     .mobile-lang{margin-top:16px}
 
     .hero{
@@ -234,16 +256,78 @@
       width:100%;height:100%;min-height:630px;object-fit:cover;
       transform:scale(1.01);
     }
+    .hero-media-video{
+      background:#151515;
+    }
+    .hero-media-video:before{
+      content:"";
+      position:absolute;
+      inset:-28px;
+      z-index:0;
+      background:
+        linear-gradient(rgba(17,17,17,.20), rgba(17,17,17,.36)),
+        url("../assets/video/tower-petrol-intro-poster.webp") center / cover no-repeat;
+      filter:blur(20px);
+      transform:scale(1.08);
+      opacity:.82;
+      pointer-events:none;
+    }
+    .hero-video{
+      position:absolute;
+      inset:0;
+      z-index:1;
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      background:transparent;
+    }
+    .hero-video-controls{
+      position:absolute;
+      z-index:4;
+      inset-inline-end:20px;
+      top:20px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      direction:ltr;
+    }
+    .hero-video-btn{
+      width:44px;
+      height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(255,255,255,.32);
+      border-radius:999px;
+      background:rgba(24,24,24,.70);
+      color:#fff;
+      backdrop-filter:blur(10px);
+      box-shadow:0 8px 22px rgba(0,0,0,.16);
+      cursor:pointer;
+      transition:transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .hero-video-btn:hover{
+      transform:translateY(-1px);
+      background:rgba(16,16,16,.88);
+      border-color:rgba(255,255,255,.55);
+    }
+    .hero-video-btn:focus-visible{
+      outline:3px solid rgba(255,138,0,.62);
+      outline-offset:3px;
+    }
+    .video-icon{width:19px;height:19px;display:block}
+    .video-icon[hidden]{display:none}
     .hero-media:after{
       content:"";
       position:absolute;inset:0;
       background:linear-gradient(to bottom, rgba(0,0,0,.02), rgba(0,0,0,.18));
-      z-index:1;
+      z-index:2;
       pointer-events:none;
     }
     .media-note{
       position:absolute;
-      z-index:2;
+      z-index:3;
       inset-inline-start:24px;
       inset-inline-end:auto;
       bottom:24px;
@@ -524,7 +608,7 @@
     }
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
-      [data-reveal], .gallery-item img, .btn, .whatsapp-float{transition:none}
+      [data-reveal], .gallery-item img, .btn, .whatsapp-float, .hero-video-btn{transition:none}
       [data-reveal]{opacity:1;transform:none}
     }
   
