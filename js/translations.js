@@ -34,6 +34,7 @@ const text = {
 "gallery.intro":"تعرف على جانب من أعمال تاور بترول الميدانية، بما يشمل المعدات الثقيلة، دعم أعمال الحفر، خطوط الأنابيب، أعمال النقل، والآليات المستخدمة في مواقع المشاريع المختلفة.",
     "contact.title": "تواصل مع تاور بترول", "contact.text": "للاستفسار عن الخدمات، مناقشة مشروع، طلب معدات، أو معرفة إمكانية تنفيذ عمل ميداني معين، يمكنكم التواصل مباشرة.",
     "contact.whatsapp": "ناقش مشروعك عبر واتساب", "contact.call": "اتصل الآن", "contact.emailButton": "أرسل بريدًا إلكترونيًا", "contact.phoneLabel": "الهاتف والواتساب", "contact.emailLabel": "البريد الإلكتروني", "contact.locationLabel": "الموقع", "contact.location": "أربيل، العراق",
+    "footer.developedBy": "طوّر الموقع",
     "footer.copy": "© تاور بترول. جميع الحقوق محفوظة."
   },
   ku: {
@@ -57,6 +58,7 @@ const text = {
 "gallery.intro":"نمونەیەک لە کارە مەیدانییەکانی تاوەر پێترۆل ببینە، وەک ئامێری قورس، پاڵپشتی کاری هەڵکەندن کاری بۆری، گواستنەوەی ئامێر، و ئامێرە بەکارهاتووەکان لە شوێنە جیاوازەکان.", 
    "contact.title": "پەیوەندی بە تاوەر پێترۆل بکە", "contact.text": "بۆ پرسیار لەسەر خزمەتگوزاری، تاوتوێکردنی پڕۆژە، داواکردنی ئامێر، یان زانیاری لەسەر ئەنجامدانی کارێکی مەیدانی، ڕاستەوخۆ پەیوەندی بە تاوەر پێترۆل بکە.",
     "contact.whatsapp": "پڕۆژەکەت لە واتساپ تاوتوێ بکە", "contact.call": "ئێستا پەیوەندی بکە", "contact.emailButton": "ئیمەیڵ بنێرە", "contact.phoneLabel": "تەلەفۆن و واتساپ", "contact.emailLabel": "ئیمەیڵ", "contact.locationLabel": "شوێن", "contact.location": "هەولێر، عێراق",
+    "footer.developedBy": "پەرەپێدەری ماڵپەڕ",
     "footer.copy": "© تاوەر پێترۆل. هەموو مافەکان پارێزراون."
   },
   en: {
@@ -79,6 +81,7 @@ const text = {
 "gallery.intro":"Explore examples of Tower Petrol’s field operations, including heavy equipment, drilling support, pipeline work, transportation work, and machinery used across different project sites.",
     "contact.title": "Contact Tower Petrol", "contact.text": "For service inquiries, project discussions, equipment requests, or questions about possible field work, contact Tower Petrol directly.",
     "contact.whatsapp": "Discuss Your Project on WhatsApp", "contact.call": "Call Now", "contact.emailButton": "Send Email", "contact.phoneLabel": "Phone and WhatsApp", "contact.emailLabel": "Email", "contact.locationLabel": "Location", "contact.location": "Erbil, Iraq",
+    "footer.developedBy": "Developed by",
     "footer.copy": "© Tower Petrol. All rights reserved."
   }
 };
