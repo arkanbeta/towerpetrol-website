@@ -116,6 +116,13 @@
         "en": "Rig carrier and field equipment"
       },
       "layout": "wide"
+    },
+    {
+      "label": {
+        "ar": "معدات حفر ونقل ميداني"
+      },
+      "image": "/assets/cms-media/whatsapp-image-2026-12-10-at-14-26-25.jpeg",
+      "layout": "wide"
     }
   ]
 }
