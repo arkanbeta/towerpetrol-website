@@ -1,0 +1,8 @@
+content:
+  - name: maintenance-guide
+    label: Maintenance Guide
+    type: file
+    path: docs/maintenance-guide.md
+    fields:
+      - name: body
+        type: rich-text
