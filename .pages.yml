@@ -36,18 +36,15 @@ content:
         label: Main phone / WhatsApp number
         type: string
         required: true
-        pattern: '^\\d{8,15}$'
         description: International digits only, for example 9647501234567.
       - name: phoneSecondary
         label: Second phone number
         type: string
-        pattern: '^$|^\\d{8,15}$'
         description: International digits only. Leave empty if not used.
       - name: email
         label: Contact email
         type: string
         required: true
-        pattern: '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'
       - name: aboutImage
         label: About section photo
         type: image
