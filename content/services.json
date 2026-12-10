@@ -1,0 +1,145 @@
+{
+  "services": [
+    {
+      "image": "/assets/cms-media/service-pipes.webp",
+      "title": {
+        "ar": "خدمات النفط والحفر",
+        "ku": "خزمەتگوزارییەکانی نەوت و هەڵکەندن",
+        "en": "Oilfield and Drilling Services"
+      },
+      "body": {
+        "ar": "دعم ميداني للأعمال المتعلقة بالحقول النفطية والحفر، بما يشمل أبراج الحفر، مناولة المعدات، وتجهيز مواقع العمل حسب طبيعة المشروع.",
+        "ku": "پشتیوانی مەیدانی بۆ کارە پەیوەندیدارەکان بە کێڵگە نەوتییەکان و هەڵکەندن، لەوانە بورجەکانی هەڵکەندن، مامەڵەکردن لەگەڵ ئامێر، و پشتیوانی شوێنی کار بەپێی پێویستی پڕۆژە.",
+        "en": "Field support for oilfield and drilling related work, including drilling rigs, equipment handling, and site support according to project requirements."
+      },
+      "tags": {
+        "ar": [
+          "أبراج الحفر",
+          "دعم حقول نفطية",
+          "معدات الحفر",
+          "أعمال ميدانية"
+        ],
+        "ku": [
+          "بورجی هەڵکەندن",
+          "پشتیوانی کێڵگە نەوتی",
+          "ئامێری هەڵکەندن",
+          "کاری مەیدانی"
+        ],
+        "en": [
+          "Drilling rigs",
+          "Oilfield support",
+          "Drilling equipment",
+          "Field operations"
+        ]
+      }
+    },
+    {
+      "image": "/assets/cms-media/service-earthworks.webp",
+      "title": {
+        "ar": "الإنشاءات والأعمال الترابية",
+        "ku": "بیناسازی و کارە خاکییەکان",
+        "en": "Construction and Earthworks"
+      },
+      "body": {
+        "ar": "خدمات الحفر، التسوية، نقل التربة، تكسير الصخور، وتجهيز المواقع للمشاريع الإنشائية والطرق والأعمال الصناعية.",
+        "ku": "خزمەتگوزاریی هەڵکەندن، ڕێکخستنی ئاست، گواستنەوەی خۆڵ، شکاندنی بەرد، و ئامادەکردنی شوێن بۆ پڕۆژەکانی بیناسازی، ڕێگاوبان، و پیشەسازی.",
+        "en": "Excavation, leveling, soil movement, rock breaking, and site preparation for construction, road, and industrial projects."
+      },
+      "tags": {
+        "ar": [
+          "حفارات",
+          "بلدوزرات",
+          "لوادر",
+          "مطارق هيدروليكية",
+          "شاحنات قلاب"
+        ],
+        "ku": [
+          "هەڵکەندەر",
+          "بلدوزەر",
+          "لۆدەر",
+          "مەتەقەی هایدرۆلیک",
+          "شاحینی قەڵابی"
+        ],
+        "en": [
+          "Excavators",
+          "Bulldozers",
+          "Loaders",
+          "Hydraulic breakers",
+          "Dump trucks"
+        ]
+      }
+    },
+    {
+      "image": "/assets/cms-media/service-water-pipeline.webp",
+      "title": {
+        "ar": "خطوط الأنابيب ومشاريع المياه",
+        "ku": "هێڵی بۆری و پڕۆژەکانی ئاو",
+        "en": "Pipeline and Water Projects"
+      },
+      "body": {
+        "ar": "خدمات مرتبطة بخطوط الأنابيب ومشاريع المياه، تشمل مناولة الأنابيب، حفر الخنادق، دعم أعمال التمديد، وإزالة الطمي والرواسب من السدود والخزانات.",
+        "ku": "خزمەتگوزاری مەیدانی بۆ هێڵی بۆری و پڕۆژەکانی ئاو، لەوانە مامەڵەکردن لەگەڵ بۆری، هەڵکەندنی خەندەق، ئامادەکردنی ڕێڕەو، و لابردنی قوڕ و ڕووبارەکان لە بەنداو و خەزانەکانی ئاو.",
+        "en": "Field services for pipeline and water projects, including pipe handling, trench excavation, route preparation, and removing silt and sediment from dams and reservoirs."
+      },
+      "tags": {
+        "ar": [
+          "خطوط الأنابيب",
+          "مناولة الأنابيب",
+          "مشاريع المياه",
+          "تنظيف السدود",
+          "إزالة الرواسب"
+        ],
+        "ku": [
+          "کاری هێڵی بۆری",
+          "کارکردن  بە بۆری",
+          "پڕۆژەکانی ئاو",
+          "پاککردنەوەی بەنداو",
+          "لابردنی ڕووبار"
+        ],
+        "en": [
+          "Pipeline works",
+          "Pipe handling",
+          "Water projects",
+          "Dam cleaning",
+          "Sediment removal"
+        ]
+      }
+    },
+    {
+      "image": "/assets/cms-media/service-equipment.webp",
+      "title": {
+        "ar": "تأجير المعدات الثقيلة",
+        "ku": "کرێدانی ئامێری قورس",
+        "en": "Heavy Equipment Rental"
+      },
+      "body": {
+        "ar": "توفير معدات وآليات ثقيلة لدعم المشاريع النفطية، الإنشائية، الصناعية، ومشاريع المياه، حسب توفر المعدات واحتياج المشروع.",
+        "ku": "دابینکردنی ئامێر و ئۆتۆمبێلی قورس بۆ پشتیوانی پڕۆژەکانی نەوت، بیناسازی، پیشەسازی، و ئاو، بەپێی بەردەستبوونی ئامێر و پێویستی پڕۆژە.",
+        "en": "Heavy equipment and machinery support for oilfield, construction, industrial, and water related projects, depending on availability and project needs."
+      },
+      "tags": {
+        "ar": [
+          "حفارات",
+          "رافعات شوكية",
+          "مداحل طرق",
+          "خلاطات خرسانة",
+          "معدات إنشائية"
+        ],
+        "ku": [
+          "هەڵکەندەر",
+          "فۆرکلیفت",
+          "مادحەلی ڕێگا",
+          "مێکسەری کۆنکرێت",
+          "ئامێری بیناسازی"
+        ],
+        "en": [
+          "Excavators",
+          "Forklifts",
+          "Road rollers",
+          "Concrete mixers",
+          "Construction machinery"
+        ]
+      }
+    }
+  ]
+}

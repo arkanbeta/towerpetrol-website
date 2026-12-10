@@ -1,0 +1,121 @@
+{
+  "gallery": [
+    {
+      "image": "/assets/cms-media/gallery-rig.webp",
+      "label": {
+        "ar": "أبراج ومعدات الحفر",
+        "ku": "بورج و ئامێری هەڵکەندن",
+        "en": "Drilling rigs and equipment"
+      },
+      "layout": "tall"
+    },
+    {
+      "image": "/assets/cms-media/gallery-drill-pipes.webp",
+      "label": {
+        "ar": "أنابيب ومعدات ميدانية",
+        "ku": "بۆری و کەرەستەی مەیدانی",
+        "en": "Pipes and field materials"
+      },
+      "layout": "standard"
+    },
+    {
+      "image": "/assets/cms-media/gallery-pipeline.webp",
+      "label": {
+        "ar": "أعمال خطوط الأنابيب",
+        "ku": "کاری هێڵی بۆری",
+        "en": "Pipeline field work"
+      },
+      "layout": "wide"
+    },
+    {
+      "image": "/assets/cms-media/gallery-earthworks.webp",
+      "label": {
+        "ar": "الحفر وتجهيز المواقع",
+        "ku": "هەڵکەندن و ئامادەکردنی شوێن",
+        "en": "Excavation and site work"
+      },
+      "layout": "standard"
+    },
+    {
+      "image": "/assets/cms-media/gallery-hydraulic-breaker.webp",
+      "label": {
+        "ar": "تكسير الصخور بالمطرقة الهيدروليكية",
+        "ku": "شکاندنی بەرد بە مەتەقەی هایدرۆلیک",
+        "en": "Hydraulic rock breaking"
+      },
+      "layout": "standard"
+    },
+    {
+      "image": "/assets/cms-media/gallery-rig-components.webp",
+      "label": {
+        "ar": "مكونات ومعدات صناعية",
+        "ku": "پارچە و ئامێری پیشەسازی",
+        "en": "Industrial rig components"
+      },
+      "layout": "standard"
+    },
+    {
+      "image": "/assets/cms-media/gallery-pipe-bundles-warehouse.webp",
+      "label": {
+        "ar": "أنابيب ومواد صناعية مخزنة",
+        "ku": "بۆری و کەرەستەی پیشەسازی لە کۆگا",
+        "en": "Stored pipes and industrial materials"
+      },
+      "layout": "tall"
+    },
+    {
+      "image": "/assets/cms-media/gallery-industrial-engine-units.webp",
+      "label": {
+        "ar": "معدات صناعية ثقيلة",
+        "ku": "ئامێری پیشەسازی قورس",
+        "en": "Heavy industrial machinery"
+      },
+      "layout": "wide"
+    },
+    {
+      "image": "/assets/cms-media/gallery-heavy-equipment-transport.webp",
+      "label": {
+        "ar": "نقل المعدات الثقيلة",
+        "ku": "گواستنەوەی ئامێری قورس",
+        "en": "Heavy equipment transportation"
+      },
+      "layout": "wide"
+    },
+    {
+      "image": "/assets/cms-media/gallery-steel-pipes-storage.webp",
+      "label": {
+        "ar": "تخزين الأنابيب والمواد الميدانية",
+        "ku": "کۆگاکردنی بۆری و کەرەستەی مەیدانی",
+        "en": "Pipe and field material storage"
+      },
+      "layout": "standard"
+    },
+    {
+      "image": "/assets/cms-media/gallery-industrial-power-unit.webp",
+      "label": {
+        "ar": "معدات صناعية لدعم المشاريع",
+        "ku": "ئامێری پیشەسازی بۆ پشتیوانی پڕۆژە",
+        "en": "Industrial equipment for project support"
+      },
+      "layout": "wide"
+    },
+    {
+      "image": "/assets/cms-media/gallery-rig-frame-yard.webp",
+      "label": {
+        "ar": "هياكل ومعدات الحفر في الموقع",
+        "ku": "چوارچێوە و ئامێری ‌هەڵکەندن لە شوێن",
+        "en": "Rig frames and field equipment"
+      },
+      "layout": "tall"
+    },
+    {
+      "image": "/assets/cms-media/gallery-rig-carrier-equipment.webp",
+      "label": {
+        "ar": "معدات حفر ونقل ميداني",
+        "ku": "ئامێری هەڵکەندن و گواستنەوەی مەیدانی",
+        "en": "Rig carrier and field equipment"
+      },
+      "layout": "wide"
+    }
+  ]
+}

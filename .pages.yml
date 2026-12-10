@@ -1,0 +1,383 @@
+# Tower Petrol — Pages CMS configuration.
+# Only structured content and the dedicated CMS image folder are exposed.
+# Do not expose index.html, css/, js/, CNAME, logos or video here.
+
+i18n:
+  default: ar
+  locales:
+    - code: ar
+      label: العربية
+    - code: ku
+      label: کوردی
+    - code: en
+      label: English
+
+media:
+  - name: site-images
+    label: Website images
+    icon: Image01
+    input: assets/cms-media
+    output: /assets/cms-media
+    categories: [image]
+    extensions: [webp, jpg, jpeg, png]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  - name: site
+    label: Website information
+    type: file
+    path: content/site.json
+    operations: false
+    i18n:
+      scheme: fields
+    fields:
+      - name: phonePrimary
+        label: Main phone / WhatsApp number
+        type: string
+        required: true
+        pattern: '^\\d{8,15}$'
+        description: International digits only, for example 9647501234567.
+      - name: phoneSecondary
+        label: Second phone number
+        type: string
+        pattern: '^$|^\\d{8,15}$'
+        description: International digits only. Leave empty if not used.
+      - name: email
+        label: Contact email
+        type: string
+        required: true
+        pattern: '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'
+      - name: aboutImage
+        label: About section photo
+        type: image
+        required: true
+        options:
+          media: site-images
+      - name: seoTitle
+        label: SEO page title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: messages
+        label: WhatsApp message
+        type: string
+        localized: true
+        required: true
+      - name: text
+        label: Website text and translations
+        type: object
+        localized: true
+        required: true
+        fields:
+          - name: nav
+            label: Navigation
+            type: object
+            fields:
+              - name: home
+                label: Home
+                type: string
+                required: true
+              - name: about
+                label: About
+                type: string
+                required: true
+              - name: services
+                label: Services
+                type: string
+                required: true
+              - name: gallery
+                label: Gallery
+                type: string
+                required: true
+              - name: contact
+                label: Contact
+                type: string
+                required: true
+          - name: hero
+            label: Homepage hero
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: titleAccent
+                label: Highlighted heading
+                type: string
+                required: true
+              - name: lead
+                label: Description
+                type: text
+                required: true
+              - name: cta
+                label: WhatsApp button
+                type: string
+                required: true
+              - name: call
+                label: Call button
+                type: string
+                required: true
+              - name: noteTitle
+                label: Video caption title
+                type: string
+                required: true
+              - name: noteText
+                label: Video caption
+                type: text
+                required: true
+          - name: video
+            label: Video accessibility labels
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: controls
+                label: Controls label
+                type: string
+                required: true
+              - name: play
+                label: Play label
+                type: string
+                required: true
+              - name: pause
+                label: Pause label
+                type: string
+                required: true
+              - name: mute
+                label: Mute label
+                type: string
+                required: true
+              - name: unmute
+                label: Unmute label
+                type: string
+                required: true
+          - name: stats
+            label: Company highlights
+            type: object
+            fields:
+              - name: one
+                label: Highlight 1
+                type: string
+                required: true
+              - name: two
+                label: Highlight 2
+                type: string
+                required: true
+              - name: three
+                label: Highlight 3
+                type: string
+                required: true
+              - name: four
+                label: Highlight 4
+                type: string
+                required: true
+          - name: about
+            label: About section
+            type: object
+            fields:
+              - name: kicker
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: p1
+                label: Paragraph 1
+                type: text
+                required: true
+              - name: p2
+                label: Paragraph 2
+                type: text
+                required: true
+              - name: p3
+                label: Paragraph 3
+                type: text
+                required: true
+          - name: services
+            label: Services section introduction
+            type: object
+            fields:
+              - name: kicker
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Section description
+                type: text
+                required: true
+          - name: gallery
+            label: Gallery section introduction
+            type: object
+            fields:
+              - name: kicker
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Section description
+                type: text
+                required: true
+          - name: contact
+            label: Contact section
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Description
+                type: text
+                required: true
+              - name: whatsapp
+                label: WhatsApp button
+                type: string
+                required: true
+              - name: call
+                label: Call button
+                type: string
+                required: true
+              - name: emailButton
+                label: Email button
+                type: string
+                required: true
+              - name: phoneLabel
+                label: Phone label
+                type: string
+                required: true
+              - name: emailLabel
+                label: Email label
+                type: string
+                required: true
+              - name: locationLabel
+                label: Location label
+                type: string
+                required: true
+              - name: location
+                label: Location
+                type: string
+                required: true
+          - name: footer
+            label: Footer
+            type: object
+            fields:
+              - name: developedBy
+                label: Developer credit
+                type: string
+                required: true
+              - name: copy
+                label: Copyright text
+                type: string
+                required: true
+  - name: services
+    label: Services
+    type: file
+    path: content/services.json
+    operations: false
+    i18n:
+      scheme: fields
+    fields:
+      - name: services
+        label: Service cards
+        type: object
+        list:
+          min: 1
+          max: 12
+          collapsible:
+            collapsed: true
+            summary: 'Service {index}'
+        fields:
+          - name: image
+            label: Service photo
+            type: image
+            required: true
+            options:
+              media: site-images
+          - name: title
+            label: Service name
+            type: string
+            localized: true
+            required: true
+          - name: body
+            label: Service description
+            type: text
+            localized: true
+            required: true
+          - name: tags
+            label: Equipment / keywords
+            type: string
+            localized: true
+            list:
+              max: 10
+
+  - name: gallery
+    label: Project gallery
+    type: file
+    path: content/gallery.json
+    operations: false
+    i18n:
+      scheme: fields
+    fields:
+      - name: gallery
+        label: Gallery photos
+        type: object
+        list:
+          min: 1
+          max: 40
+          collapsible:
+            collapsed: true
+            summary: 'Photo {index}'
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: site-images
+          - name: label
+            label: Photo caption
+            type: string
+            localized: true
+            required: true
+          - name: layout
+            label: Display layout
+            type: select
+            default: standard
+            options:
+              values:
+                - value: standard
+                  label: Standard
+                - value: wide
+                  label: Wide
+                - value: tall
+                  label: Tall
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: app
+    allowCustomMessage: false
+    templates:
+      create: 'CMS: add {path} by {userName}'
+      update: 'CMS: update {path} by {userName}'
+      delete: 'CMS: delete {path} by {userName}'
+      rename: 'CMS: rename {oldPath} to {newPath} by {userName}'

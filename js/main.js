@@ -7,51 +7,186 @@
 
     let currentLang = "ar";
 
+    function getTranslation(lang, key){
+      return text?.[lang]?.[key] ?? text?.en?.[key] ?? "";
+    }
+
+    function getManagedImagePath(path, fallback){
+      const candidate = String(path || "").replace(/^\/+/, "");
+      const allowed = candidate.startsWith("assets/cms-media/") || candidate.startsWith("assets/images/");
+      if(!allowed || candidate.split("/").includes("..") || candidate.includes(":")) return fallback;
+      return candidate;
+    }
+
     function updateWhatsAppLinks(lang){
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(messages[lang])}`;
+      const number = String(phone || "").replace(/\D/g, "");
+      const message = messages?.[lang] || messages?.en || "Hello Tower Petrol.";
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
       document.querySelectorAll("#heroWhatsApp,#contactWhatsApp,#floatWhatsApp").forEach(a => a.href = url);
+    }
+
+    function formatPhone(number){
+      const digits = String(number || "").replace(/\D/g, "");
+      const match = digits.match(/^(\d{3})(\d{3})(\d{3})(\d{4})$/);
+      return match ? `+${match[1]} ${match[2]} ${match[3]} ${match[4]}` : (digits ? `+${digits}` : "");
+    }
+
+    function updateContactInfo(){
+      const primary = String(siteSettings.phonePrimary || phone || "").replace(/\D/g, "");
+      const secondary = String(siteSettings.phoneSecondary || "").replace(/\D/g, "");
+      const email = String(siteSettings.email || "").trim();
+      const primaryHref = primary ? `tel:+${primary}` : "#";
+      const secondaryHref = secondary ? `tel:+${secondary}` : "#";
+
+      ["heroCallLink", "contactCallLink"].forEach(id => {
+        const link = document.getElementById(id);
+        if(link) link.href = primaryHref;
+      });
+
+      const primaryLink = document.getElementById("contactPhonePrimary");
+      if(primaryLink){
+        primaryLink.href = primaryHref;
+        primaryLink.textContent = formatPhone(primary);
+      }
+
+      const secondaryLink = document.getElementById("contactPhoneSecondary");
+      const secondaryBreak = document.getElementById("contactPhoneBreak");
+      if(secondaryLink){
+        secondaryLink.href = secondaryHref;
+        secondaryLink.textContent = formatPhone(secondary);
+        secondaryLink.hidden = !secondary;
+      }
+      if(secondaryBreak) secondaryBreak.hidden = !secondary;
+
+      const emailLink = document.getElementById("contactEmailButton");
+      if(emailLink) emailLink.href = email ? `mailto:${email}` : "#";
+      const emailText = document.getElementById("contactEmailText");
+      if(emailText) emailText.textContent = email;
+
+      const schema = document.getElementById("localBusinessSchema");
+      if(schema){
+        try{
+          const data = JSON.parse(schema.textContent);
+          if(primary) data.telephone = `+${primary}`;
+          if(email) data.email = email;
+          schema.textContent = JSON.stringify(data);
+        }catch(error){
+          console.warn("Could not refresh structured contact data.", error);
+        }
+      }
+    }
+
+    function updateAboutImage(){
+      const image = document.getElementById("aboutImage");
+      if(!image) return;
+      image.src = getManagedImagePath(siteSettings.aboutImage, "assets/images/about-pipeline-water.webp");
+      image.alt = getTranslation(currentLang, "about.title") || "Tower Petrol company operations";
     }
 
     function renderServices(lang){
       const list = document.getElementById("serviceList");
-      list.innerHTML = services[lang].map((item,index)=>`
-        <article class="service-card" data-reveal>
-          <div class="service-photo"><img src="assets/images/${item.img}" alt="${item.title}"></div>
-          <div class="service-body">
-            <div class="service-index">0${index+1}</div>
-            <h3>${item.title}</h3>
-            <p>${item.body}</p>
-            <div class="tags">${item.tags.map(tag=>`<span class="tag">${tag}</span>`).join("")}</div>
-          </div>
-        </article>
-      `).join("");
+      if(!list) return;
+      list.replaceChildren();
+
+      const entries = services?.[lang] || services?.en || [];
+      entries.forEach((item,index)=>{
+        const article = document.createElement("article");
+        article.className = "service-card";
+        article.dataset.reveal = "";
+
+        const photo = document.createElement("div");
+        photo.className = "service-photo";
+        const image = document.createElement("img");
+        image.src = getManagedImagePath(item.image || (item.img ? `assets/images/${item.img}` : ""), "assets/images/service-equipment.webp");
+        image.alt = String(item.title || "Tower Petrol service");
+        image.loading = "lazy";
+        photo.append(image);
+
+        const body = document.createElement("div");
+        body.className = "service-body";
+        const number = document.createElement("div");
+        number.className = "service-index";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const title = document.createElement("h3");
+        title.textContent = String(item.title || "");
+        const description = document.createElement("p");
+        description.textContent = String(item.body || "");
+        const tags = document.createElement("div");
+        tags.className = "tags";
+        (Array.isArray(item.tags) ? item.tags : []).forEach(tag=>{
+          const chip = document.createElement("span");
+          chip.className = "tag";
+          chip.textContent = String(tag);
+          tags.append(chip);
+        });
+
+        body.append(number,title,description,tags);
+        article.append(photo,body);
+        list.append(article);
+      });
     }
 
     function renderGallery(lang){
       const grid = document.getElementById("galleryGrid");
-      grid.innerHTML = gallery[lang].map(item=>`
-        <figure class="gallery-item ${item.cls}" data-reveal>
-          <img src="assets/images/${item.img}" alt="${item.label}">
-          <figcaption class="gallery-label">${item.label}</figcaption>
-        </figure>
-      `).join("");
+      if(!grid) return;
+      grid.replaceChildren();
+
+      const entries = gallery?.[lang] || gallery?.en || [];
+      entries.forEach(item=>{
+        const layout = ["wide", "tall"].includes(item.layout) ? item.layout : (["wide", "tall"].includes(item.cls) ? item.cls : "");
+        const figure = document.createElement("figure");
+        figure.className = `gallery-item${layout ? ` ${layout}` : ""}`;
+        figure.dataset.reveal = "";
+
+        const image = document.createElement("img");
+        image.src = getManagedImagePath(item.image || (item.img ? `assets/images/${item.img}` : ""), "assets/images/gallery-rig.webp");
+        image.alt = String(item.label || "Tower Petrol project photo");
+        image.loading = "lazy";
+        const caption = document.createElement("figcaption");
+        caption.className = "gallery-label";
+        caption.textContent = String(item.label || "");
+
+        figure.append(image,caption);
+        grid.append(figure);
+      });
     }
 
     function applyLanguage(lang){
+      if(!["ar", "ku", "en"].includes(lang)) lang = "ar";
       currentLang = lang;
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-      document.title = lang === "en" ? "Tower Petrol" : (lang === "ku" ? "تاوەر پێترۆل" : "تاور بترول");
+      document.title = lang === "en"
+        ? (siteSettings.seoTitle || "Tower Petrol")
+        : (lang === "ku" ? "تاوەر پێترۆل" : "تاور بترول");
 
       document.querySelectorAll("[data-i18n]").forEach(el=>{
         const key = el.getAttribute("data-i18n");
-        if(text[lang][key]) el.textContent = text[lang][key];
+        const value = getTranslation(lang,key);
+        if(value !== "") el.textContent = value;
       });
+      // Never inject CMS-authored text as HTML. All editable text is rendered as textContent.
       document.querySelectorAll("[data-i18n-html]").forEach(el=>{
         const key = el.getAttribute("data-i18n-html");
-        if(text[lang][key]) el.innerHTML = text[lang][key];
+        const value = getTranslation(lang,key);
+        if(value !== "") el.textContent = value;
       });
       document.querySelectorAll("[data-lang]").forEach(btn=>btn.classList.toggle("active", btn.dataset.lang === lang));
+
+      const description = siteSettings.seoDescription;
+      const descriptionMeta = document.querySelector('meta[name="description"]');
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+      const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+      if(descriptionMeta && description) descriptionMeta.content = description;
+      if(ogTitle) ogTitle.content = document.title;
+      if(ogDescription && description) ogDescription.content = description;
+      if(twitterTitle) twitterTitle.content = document.title;
+      if(twitterDescription && description) twitterDescription.content = description;
+
+      updateContactInfo();
+      updateAboutImage();
       updateWhatsAppLinks(lang);
       renderServices(lang);
       renderGallery(lang);
@@ -323,7 +458,13 @@ if(menuBtn && mobilePanel){
       }
     }
 
-    initHeroVideo();
-
-    applyLanguage("ar");
+    loadCmsContent()
+      .catch(error => {
+        // The checked-in fallback content keeps the site usable if a content file is unavailable.
+        console.error("Tower Petrol CMS content could not be loaded; using the bundled fallback content.", error);
+      })
+      .finally(()=>{
+        initHeroVideo();
+        applyLanguage(currentLang);
+      });
   

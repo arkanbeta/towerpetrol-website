@@ -1,0 +1,210 @@
+{
+  "phonePrimary": "9647501421972",
+  "phoneSecondary": "9647701523689",
+  "email": "towerpetrol.services@gmail.com",
+  "aboutImage": "/assets/cms-media/about-pipeline-water.webp",
+  "seoTitle": "Tower Petrol | Oilfield, Construction & Heavy Equipment Services in Iraq",
+  "seoDescription": "Tower Petrol General Trading Ltd. provides oilfield, drilling, construction, pipeline, water project, and heavy equipment services in Erbil and across Iraq.",
+  "messages": {
+    "ar": "مرحبًا تاور بترول، أود الاستفسار عن خدماتكم ومناقشة مشروع.",
+    "ku": "سڵاو تاوەر پێترۆل، دەمەوێت پرسیار لەسەر خزمەتگوزارییەکانتان بکەم و پڕۆژەیەک تاوتوێ بکەم.",
+    "en": "Hello Tower Petrol, I would like to ask about your services and discuss a project."
+  },
+  "text": {
+    "ar": {
+      "nav": {
+        "home": "الرئيسية",
+        "about": "من نحن",
+        "services": "الخدمات",
+        "gallery": "المعرض",
+        "contact": "تواصل معنا"
+      },
+      "hero": {
+        "eyebrow": "خدمات ميدانية في العراق",
+        "title": "شركة تاور بترول",
+        "titleAccent": "للتجارة العامة والخدمات النفطية",
+        "lead": "خدمات موثوقة في مجالات النفط، الحفر، الإنشاءات، خطوط الأنابيب، مشاريع المياه، وتأجير المعدات الثقيلة.",
+        "cta": "ناقش مشروعك",
+        "call": "اتصل الآن",
+        "noteTitle": "معدات قوية، عمل واضح",
+        "noteText": "دعم عملي للمشاريع التي تحتاج إلى تنفيذ ميداني منظم."
+      },
+      "video": {
+        "label": "فيديو تعريفي عن تاور بترول",
+        "controls": "عناصر التحكم بالفيديو",
+        "play": "تشغيل الفيديو",
+        "pause": "إيقاف الفيديو مؤقتًا",
+        "mute": "كتم الصوت",
+        "unmute": "تشغيل الصوت"
+      },
+      "stats": {
+        "one": "خبرة ميدانية تمتد لعقود",
+        "two": "مقر الشركة في أربيل، العراق",
+        "three": "خدمات للقطاع النفطي والإنشائي",
+        "four": "معدات ثقيلة لدعم المشاريع"
+      },
+      "about": {
+        "kicker": "من نحن",
+        "title": "شركة ميدانية بخبرة عملية",
+        "p1": "شركة تاور بترول للتجارة العامة والخدمات النفطية تعمل في تقديم خدمات ميدانية للمشاريع النفطية، الإنشائية، الصناعية، ومشاريع المياه في العراق.",
+        "p2": "تستند الشركة إلى خبرة عملية تراكمت عبر عقود في مواقع العمل، من خلال التعامل مع أعمال الحفر، تشغيل ودعم المعدات الثقيلة، تجهيز المواقع، مناولة الأنابيب، وتنفيذ أعمال تحتاج إلى دقة وتنظيم ومعدات مناسبة.",
+        "p3": "نركز على فهم احتياج العميل، اختيار الآلية المناسبة، وتقديم دعم ميداني واضح يساعد المشروع على التقدم بثقة."
+      },
+      "services": {
+        "kicker": "الخدمات والقدرات",
+        "title": "دعم عملي للمشاريع الميدانية",
+        "intro": "تجمع تاور بترول خدماتها ضمن مجالات واضحة، لمساعدة العملاء على الوصول إلى الدعم المناسب في مشاريع النفط، الإنشاءات، خطوط الأنابيب، المياه، والمعدات الثقيلة."
+      },
+      "gallery": {
+        "kicker": "معرض الأعمال الميدانية",
+        "title": "نظرة على أعمالنا في مواقع العمل",
+        "intro": "تعرف على جانب من أعمال تاور بترول الميدانية، بما يشمل المعدات الثقيلة، دعم أعمال الحفر، خطوط الأنابيب، أعمال النقل، والآليات المستخدمة في مواقع المشاريع المختلفة."
+      },
+      "contact": {
+        "title": "تواصل مع تاور بترول",
+        "text": "للاستفسار عن الخدمات، مناقشة مشروع، طلب معدات، أو معرفة إمكانية تنفيذ عمل ميداني معين، يمكنكم التواصل مباشرة.",
+        "whatsapp": "ناقش مشروعك عبر واتساب",
+        "call": "اتصل الآن",
+        "emailButton": "أرسل بريدًا إلكترونيًا",
+        "phoneLabel": "الهاتف والواتساب",
+        "emailLabel": "البريد الإلكتروني",
+        "locationLabel": "الموقع",
+        "location": "أربيل، العراق"
+      },
+      "footer": {
+        "developedBy": "طوّر الموقع",
+        "copy": "© تاور بترول. جميع الحقوق محفوظة."
+      }
+    },
+    "ku": {
+      "nav": {
+        "home": "سەرەکی",
+        "about": "دەربارەی ئێمە",
+        "services": "خزمەتگوزارییەکان",
+        "gallery": "گەلەری",
+        "contact": "پەیوەندی"
+      },
+      "hero": {
+        "eyebrow": "خزمەتگوزاری مەیدانی لە سەرانسەری عێراق",
+        "title": "کۆمپانیای تاوەر پێترۆل",
+        "titleAccent": "بۆ بازرگانی گشتی و خزمەتگوزارییە نەوتییەکان",
+        "lead": "خزمەتگوزاریی باوەڕپێکراو بۆ بواری نەوت، هەڵکەندن، بیناسازی، هێڵی بۆری، پڕۆژەکانی ئاو، و بەکرێدانی ئامێری قورس.",
+        "cta": "پڕۆژەکەت تاوتوێ بکە",
+        "call": "ئێستا پەیوەندی بکە",
+        "noteTitle": "ئامێری بەهێز، کاری ڕوون",
+        "noteText": "پشتیوانی کرداری بۆ پڕۆژەکان کە پێویستیان بە جێبەجێکردنی مەیدانی ڕێکخراو هەیە."
+      },
+      "video": {
+        "label": "ڤیدیۆی ناساندنی تاوەر پێترۆل",
+        "controls": "کۆنترۆڵی ڤیدیۆ",
+        "play": "لێدانی ڤیدیۆ",
+        "pause": "وەستاندنی کاتی ڤیدیۆ",
+        "mute": "بێدەنگکردن",
+        "unmute": "کردنەوەی دەنگ"
+      },
+      "stats": {
+        "one": "ئەزموونی مەیدانی بۆ چەندین دەیە",
+        "two": "بنکەی کۆمپانیا لە هەولێر، عێراق",
+        "three": "خزمەتگوزاری بۆ بواری نەوت و بیناسازی",
+        "four": "ئامێری قورس بۆ پشتیوانی پڕۆژەکان"
+      },
+      "about": {
+        "kicker": "دەربارەی ئێمە",
+        "title": "کۆمپانیایەکی مەیدانی بە ئەزموونی کرداری",
+        "p1": "کۆمپانیای تاوەر پێترۆل بۆ بازرگانی گشتی و خزمەتگوزارییە نەوتییەکان, خزمەتگوزاری مەیدانی پێشکەش دەکات بۆ پڕۆژەکانی نەوت، بیناسازی، پیشەسازی، و پڕۆژەکانی ئاو لە عێراق.",
+        "p2": "کۆمپانیا پشت بە ئەزموونی کرداری چەندین دەیە دەبەستێت لە شوێنی کار، لەوانە کاری هەڵکەندن، پشتیوانی و بەکارهێنانی ئامێری قورس، ئامادەکردنی شوێن، مامەڵەکردن لەگەڵ بۆری، و کارە مەیدانییەکان کە پێویستیان بە پلان، ئامێری گونجاو، و جێبەجێکردنی ڕێکخراو هەیە.",
+        "p3": "ئێمە گرنگی دەدەین بە تێگەیشتن لە پێویستی کڕیار، هەڵبژاردنی ئامێری گونجاو، و پێشکەشکردنی پشتیوانی مەیدانی ڕوون کە یارمەتی پڕۆژە دەدات بە متمانە بەرەوپێش بچێت."
+      },
+      "services": {
+        "kicker": "خزمەتگوزاری و تواناکان",
+        "title": "پاڵپشتی کرداری بۆ پڕۆژە مەیدانییەکان",
+        "intro": "تاور پێترول خزمەتگوزارییەکانی لە چەند بوارێکی ڕووندا ڕێکدەخات، بۆ ئەوەی کڕیاران بە ئاسانی پاڵپشتی گونجاو بۆ پڕۆژەکانی نەوت، بیناسازی، بۆری، ئاو، و ئامێری قورس بدۆزنەوە."
+      },
+      "gallery": {
+        "kicker": "گەلەری کاری مەیدانی",
+        "title": "نیگایەک بۆ کارەکانمان لە مەیدان",
+        "intro": "نمونەیەک لە کارە مەیدانییەکانی تاوەر پێترۆل ببینە، وەک ئامێری قورس، پاڵپشتی کاری هەڵکەندن کاری بۆری، گواستنەوەی ئامێر، و ئامێرە بەکارهاتووەکان لە شوێنە جیاوازەکان."
+      },
+      "contact": {
+        "title": "پەیوەندی بە تاوەر پێترۆل بکە",
+        "text": "بۆ پرسیار لەسەر خزمەتگوزاری، تاوتوێکردنی پڕۆژە، داواکردنی ئامێر، یان زانیاری لەسەر ئەنجامدانی کارێکی مەیدانی، ڕاستەوخۆ پەیوەندی بە تاوەر پێترۆل بکە.",
+        "whatsapp": "پڕۆژەکەت لە واتساپ تاوتوێ بکە",
+        "call": "ئێستا پەیوەندی بکە",
+        "emailButton": "ئیمەیڵ بنێرە",
+        "phoneLabel": "تەلەفۆن و واتساپ",
+        "emailLabel": "ئیمەیڵ",
+        "locationLabel": "شوێن",
+        "location": "هەولێر، عێراق"
+      },
+      "footer": {
+        "developedBy": "پەرەپێدەری ماڵپەڕ",
+        "copy": "© تاوەر پێترۆل. هەموو مافەکان پارێزراون."
+      }
+    },
+    "en": {
+      "nav": {
+        "home": "Home",
+        "about": "About",
+        "services": "Services",
+        "gallery": "Gallery",
+        "contact": "Contact"
+      },
+      "hero": {
+        "eyebrow": "Field services across Iraq",
+        "title": "Tower Petrol",
+        "titleAccent": "for General Trading and Oilfield Services",
+        "lead": "Reliable services for oilfield, drilling, construction, pipeline, water projects, and heavy equipment rental.",
+        "cta": "Discuss Your Project",
+        "call": "Call Now",
+        "noteTitle": "Strong equipment, clear work",
+        "noteText": "Practical support for projects that need organized field execution."
+      },
+      "video": {
+        "label": "Tower Petrol company introduction video",
+        "controls": "Video controls",
+        "play": "Play video",
+        "pause": "Pause video",
+        "mute": "Mute sound",
+        "unmute": "Turn sound on"
+      },
+      "stats": {
+        "one": "Decades of field experience",
+        "two": "Based in Erbil, Iraq",
+        "three": "Oilfield and construction services",
+        "four": "Heavy equipment for project support"
+      },
+      "about": {
+        "kicker": "About",
+        "title": "A field company with practical experience",
+        "p1": "Tower Petrol Company for General Trading and Oilfield Services. provides field services for oilfield, construction, industrial, and water related projects in Iraq.",
+        "p2": "The company is built on decades of practical field experience, including drilling work, heavy equipment support, site preparation, pipe handling, and field operations that require planning, suitable machinery, and organized execution.",
+        "p3": "We focus on understanding the client’s needs, choosing the right equipment, and providing clear field support that helps each project move forward with confidence."
+      },
+      "services": {
+        "kicker": "Services & Capabilities",
+        "title": "Practical support for field projects",
+        "intro": "Tower Petrol groups its services into clear areas, helping clients find the right support for oilfield, construction, pipeline, water, and heavy equipment needs."
+      },
+      "gallery": {
+        "kicker": "Field Work Gallery",
+        "title": "A look at our work in the field",
+        "intro": "Explore examples of Tower Petrol’s field operations, including heavy equipment, drilling support, pipeline work, transportation work, and machinery used across different project sites."
+      },
+      "contact": {
+        "title": "Contact Tower Petrol",
+        "text": "For service inquiries, project discussions, equipment requests, or questions about possible field work, contact Tower Petrol directly.",
+        "whatsapp": "Discuss Your Project on WhatsApp",
+        "call": "Call Now",
+        "emailButton": "Send Email",
+        "phoneLabel": "Phone and WhatsApp",
+        "emailLabel": "Email",
+        "locationLabel": "Location",
+        "location": "Erbil, Iraq"
+      },
+      "footer": {
+        "developedBy": "Developed by",
+        "copy": "© Tower Petrol. All rights reserved."
+      }
+    }
+  }
+}
