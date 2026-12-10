@@ -116,15 +116,6 @@
         "en": "Rig carrier and field equipment"
       },
       "layout": "wide"
-    },
-    {
-      "label": {
-        "ar": "CMS IMAGE TEST - DELETE AFTER TEST",
-        "ku": "CMS IMAGE TEST - DELETE AFTER TEST",
-        "en": "CMS IMAGE TEST - DELETE AFTER TEST"
-      },
-      "layout": "standard",
-      "image": "/assets/cms-media/notebook-preview.png"
     }
   ]
 }
