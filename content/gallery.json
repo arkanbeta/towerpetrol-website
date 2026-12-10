@@ -123,6 +123,13 @@
       },
       "image": "/assets/cms-media/whatsapp-image-2026-12-10-at-14-26-25.jpeg",
       "layout": "wide"
+    },
+    {
+      "label": {
+        "ar": "معدات حفر ونقل ميداني"
+      },
+      "layout": "wide",
+      "image": "/assets/cms-media/whatsapp-image-2026-12-10-at-14-26-24.jpeg"
     }
   ]
 }
