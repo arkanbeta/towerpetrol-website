@@ -39,7 +39,7 @@
   <meta name="twitter:image" content="https://towerpetrol.com/assets/images/hero-drilling-rig.webp" />
 
   <!-- Structured data for search engines -->
-  <script type="application/ld+json">
+  <script id="localBusinessSchema" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -126,11 +126,11 @@
       <div class="container hero-grid">
         <div class="hero-copy" data-reveal="fade-right">
           <p class="eyebrow" data-i18n="hero.eyebrow">خدمات ميدانية في العراق</p>
-          <h1 data-i18n-html="hero.title">تاور بترول <span class="accent">للتجارة العامة المحدودة</span></h1>
+          <h1><span data-i18n="hero.title">تاور بترول</span> <span class="accent" data-i18n="hero.titleAccent">للتجارة العامة المحدودة</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">خدمات موثوقة في مجالات النفط، الحفر، الإنشاءات، خطوط الأنابيب، مشاريع المياه، وتأجير المعدات الثقيلة.</p>
           <div class="hero-actions">
             <a class="btn primary" id="heroWhatsApp" href="#" target="_blank" rel="noopener"><span class="icon">↗</span><span data-i18n="hero.cta">ناقش مشروعك</span></a>
-            <a class="btn secondary" href="tel:+9647501421972"><span class="icon">☎</span><span data-i18n="hero.call">اتصل الآن</span></a>
+            <a class="btn secondary" id="heroCallLink" href="tel:+9647501421972"><span class="icon">☎</span><span data-i18n="hero.call">اتصل الآن</span></a>
           </div>
         </div>
         <figure class="hero-media hero-media-video" data-reveal="fade-left">
@@ -188,7 +188,7 @@
     <section id="about" class="about">
       <div class="container about-layout">
         <div class="about-image" data-reveal="fade-right">
-          <img src="assets/images/about-pipeline-water.webp" alt="Pipeline and water project field work">
+          <img id="aboutImage" src="assets/images/about-pipeline-water.webp" alt="Pipeline and water project field work">
         </div>
         <div class="about-copy" data-reveal="fade-left">
           <p class="section-kicker" data-i18n="about.kicker">من نحن</p>
@@ -234,18 +234,18 @@
             <p data-i18n="contact.text">للاستفسار عن الخدمات، مناقشة مشروع، طلب معدات، أو معرفة إمكانية تنفيذ عمل ميداني معين، يمكنكم التواصل مباشرة.</p>
             <div class="contact-actions">
               <a class="btn primary" id="contactWhatsApp" href="#" target="_blank" rel="noopener"><span data-i18n="contact.whatsapp">ناقش مشروعك عبر واتساب</span></a>
-              <a class="btn secondary" href="tel:+9647501421972"><span data-i18n="contact.call">اتصل الآن</span></a>
-              <a class="btn secondary" href="mailto:towerpetrol.services@gmail.com"><span data-i18n="contact.emailButton">أرسل بريدًا إلكترونيًا</span></a>
+              <a class="btn secondary" id="contactCallLink" href="tel:+9647501421972"><span data-i18n="contact.call">اتصل الآن</span></a>
+              <a class="btn secondary" id="contactEmailButton" href="mailto:towerpetrol.services@gmail.com"><span data-i18n="contact.emailButton">أرسل بريدًا إلكترونيًا</span></a>
             </div>
           </div>
           <div class="contact-list">
 <div class="contact-card">
   <small data-i18n="contact.phoneLabel">الهاتف والواتساب</small>
   <strong dir="ltr">
-    <a href="tel:+9647501421972">+964 750 142 1972</a><br>
-    <a href="tel:+9647701523689">+964 770 152 3689</a>
+    <a id="contactPhonePrimary" href="tel:+9647501421972">+964 750 142 1972</a><br id="contactPhoneBreak">
+    <a id="contactPhoneSecondary" href="tel:+9647701523689">+964 770 152 3689</a>
   </strong>
-</div>            <div class="contact-card"><small data-i18n="contact.emailLabel">البريد الإلكتروني</small><strong dir="ltr">towerpetrol.services@gmail.com</strong></div>
+</div>            <div class="contact-card"><small data-i18n="contact.emailLabel">البريد الإلكتروني</small><strong id="contactEmailText" dir="ltr">towerpetrol.services@gmail.com</strong></div>
             <div class="contact-card"><small data-i18n="contact.locationLabel">الموقع</small><strong data-i18n="contact.location">أربيل، العراق</strong></div>
           </div>
         </div>
